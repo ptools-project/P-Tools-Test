@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0a10">
+  <meta name="application-version" content="1.6">
+  <meta name="description" content="P-Tools — премиальные инструменты для продавцов Playerok.">
+  <title>P-Tools v1.6 — инструменты Playerok</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><div class="logo">P</div><div><b>P-TOOLS</b><small>TOOLS FOR PLAYEROK SELLERS</small></div></div>
+    <div class="avatar" id="avatar">P</div>
+  </header>
+
+  <main>
+    <section class="page active" id="catalog">
+      <div class="hero">
+        <div class="eyebrow">Экосистема продавца</div>
+        <h1>Инструменты, которые работают на тебя</h1>
+        <p>Полезные решения для управления продажами на Playerok — в одном месте.</p>
+        <div class="hero-bottom"><span class="pill">✦ P-Tools marketplace</span><span class="pill">Версия 1.6</span></div>
+        <div class="hero-mark">✦</div>
+      <div class="hero-bottom" style="margin-top:14px"><span class="pill">● Инструменты продавца</span><span class="pill">⚡ Умная автоматизация</span></div>
+      </div>
+      <div class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Найти плагин или инструмент..."></div>
+      <div class="section-head"><h2>Категории</h2><span>Выбери направление</span></div>
+      <div class="categories" id="categories">
+        <button class="cat active" data-cat="Все">Все</button>
+        <button class="cat" data-cat="Инструменты продавца">Продавцу</button>
+        <button class="cat" data-cat="Аналитика">Аналитика</button>
+        <button class="cat" data-cat="Автоматизация">Автоматизация</button>
+        <button class="cat" data-cat="Общение">Общение</button>
+      </div>
+      <div class="section-head"><h2 id="listTitle">Инструменты P-Tools</h2><span id="countLabel">6 решений</span></div>
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <section class="page" id="detailPage">
+      <button class="back" id="backBtn">← Назад к каталогу</button>
+      <div id="detailContent"></div>
+    </section>
+
+    <section class="page" id="services">
+      <div class="section-head"><h2>Услуги</h2><span>Раздел в разработке</span></div>
+      <div class="detail"><div class="detail-icon">🛠️</div><h2>Помощь с настройкой</h2><p>В будущем здесь появятся услуги по настройке инструментов, консультации и индивидуальные решения для продавцов Playerok.</p><div class="notice">Пока это демонстрационный раздел. Заказы услуг ещё не принимаются.</div></div>
+    </section>
+
+    <section class="page" id="hosting">
+      <div class="section-head"><h2>Хостинг</h2><span>Раздел в разработке</span></div>
+      <div class="detail"><div class="detail-icon">☁️</div><h2>Работа 24/7</h2><p>Планируем добавить размещение поддерживаемых инструментов на сервере, чтобы они работали без включённого компьютера.</p><div class="notice">Тарифы и запуск хостинга появятся после тестирования инфраструктуры.</div></div>
+    </section>
+
+    <section class="page" id="profile">
+      <div class="section-head"><h2>Личный кабинет</h2><span>Покупки и лицензии</span></div>
+      <div class="profile-box">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><div class="logo">P</div><div><b id="profileName">Гость P-Tools</b><div class="muted" style="font-size:12px" id="profileId">Telegram не подключён</div></div></div>
+        <div class="profile-row"><span>Статус аккаунта</span><b id="accountStatus">Ожидает подключения</b></div>
+        <div class="profile-row"><span>Мои покупки</span><b id="purchaseCount">0</b></div>
+        <div class="profile-row"><span>Лицензии навсегда</span><b id="licenseCount">0</b></div>
+      </div>
+      <div class="section-head"><h2>Мои лицензии</h2><span>Бессрочный доступ</span></div>
+      <div class="dump-panel"><div id="licenseList"><div class="empty">Пока нет покупок. Приобретённые плагины появятся здесь.</div></div>
+        <div class="dump-actions" style="margin-top:12px"><button class="secondary" id="restorePurchases" type="button">Обновить список покупок</button></div>
+      </div>
+      <div class="section-head"><h2>История покупок</h2><span>Платежи</span></div>
+      <div class="dump-panel" id="purchaseHistory"><div class="hint">История покупок пока пуста.</div></div>
+      <div class="notice">Платёжная выдача и серверное восстановление покупок пока не подключены. Данные в этом кабинете не подтверждают факт оплаты или наличие действующей платной лицензии.</div>
+    </section>
+
+    <section class="page" id="help">
+      <div class="section-head"><h2>Помощь</h2><span>Поддержка P-Tools</span></div>
+      <div class="detail"><div class="detail-icon">💬</div><h2>Нужна помощь?</h2><p>По вопросам работы P-Tools, покупок и лицензий напиши в официальную поддержку.</p><div class="feature">Поддержка: <a href="https://t.me/PTools_Support" target="_blank" rel="noopener" style="color:#d0adff">@PTools_Support</a></div><div class="feature">Telegram-бот: <a href="https://t.me/PTools_ManagerBot" target="_blank" rel="noopener" style="color:#d0adff">@PTools_ManagerBot</a></div><div class="notice">Платёжная система и автоматическая выдача лицензий пока не подключены. Не отправляй деньги до появления официального способа оплаты внутри приложения.</div></div>
+      <div class="section-head"><h2>Юридическая информация</h2><span>Перед запуском</span></div>
+      <div class="dump-panel"><p>Документы готовятся к публикации. До заполнения сведений об операторе, контактах и фактической инфраструктуре эти разделы не являются окончательными юридическими документами.</p><div class="feature">Политика конфиденциальности — проект, требует заполнения и проверки.</div><div class="feature">Пользовательское соглашение — проект, требует заполнения и проверки.</div><div class="notice">Публичная продажа и приём платежей не начаты.</div></div>
+    </section>
+  </main>
+</div>
+
+<nav class="bottom" aria-label="Основная навигация">
+  <button class="nav" data-page="help"><span class="ico">?</span>Помощь</button>
+  <button class="nav active" data-page="catalog"><span class="ico">✣</span>Плагины</button>
+  <button class="nav" data-page="services"><span class="ico">⚒</span>Услуги</button>
+  <button class="nav" data-page="hosting"><span class="ico">▣</span>Хостинг</button>
+  <button class="nav" data-page="profile"><span class="ico">♙</span>Профиль</button>
+</nav>
+
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/api.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/auto-dump.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
